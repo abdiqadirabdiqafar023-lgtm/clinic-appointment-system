@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Clinic Appointments{% endblock %} | Clinic</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 min-h-screen flex flex-col">
+
+<nav class="bg-teal-600 text-white shadow-lg">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+        <a href="{{ url_for('dashboard') }}" class="flex items-center gap-2 font-bold text-lg">
+            <span class="text-2xl">🏥</span> Clinic Appointment System
+        </a>
+        <div class="flex gap-1 text-sm font-medium">
+            <a href="{{ url_for('dashboard') }}" class="px-3 py-2 rounded hover:bg-teal-700 {{ 'bg-teal-700' if request.endpoint == 'dashboard' }}">Dashboard</a>
+            <a href="{{ url_for('patients') }}" class="px-3 py-2 rounded hover:bg-teal-700 {{ 'bg-teal-700' if request.endpoint and request.endpoint.startswith('patient') }}">Patients</a>
+            <a href="{{ url_for('doctors') }}" class="px-3 py-2 rounded hover:bg-teal-700 {{ 'bg-teal-700' if request.endpoint and request.endpoint.startswith('doctor') }}">Doctors</a>
+            <a href="{{ url_for('appointments') }}" class="px-3 py-2 rounded hover:bg-teal-700 {{ 'bg-teal-700' if request.endpoint and request.endpoint.startswith('appointment') }}">Appointments</a>
+        </div>
+    </div>
+</nav>
+
+<div class="max-w-6xl w-full mx-auto px-4 py-6 flex-1">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            <div class="space-y-2 mb-4">
+                {% for category, message in messages %}
+                    <div class="px-4 py-2 rounded-lg text-sm font-medium border
+                        {% if category == 'success' %}bg-green-50 text-green-800 border-green-200{% endif %}
+                        {% if category == 'error' %}bg-red-50 text-red-800 border-red-200{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            </div>
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+
+<footer class="bg-slate-800 text-slate-400 text-center text-sm py-4">
+    Clinic Appointment System &middot; Flask + Tailwind CSS
+</footer>
+
+</body>
+</html>

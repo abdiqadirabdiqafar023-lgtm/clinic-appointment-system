@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit' if appointment else 'New' }} Appointment{% endblock %}
+{% block content %}
+
+<div class="max-w-xl mx-auto bg-white rounded-xl shadow p-6">
+    <h1 class="text-2xl font-bold text-slate-800 mb-6">{{ 'Edit Appointment' if appointment else 'Book Appointment' }}</h1>
+
+    <form method="post" class="space-y-4">
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Patient</label>
+                <select name="patient_id" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    {% for p in patients %}
+                    <option value="{{ p.id }}" {{ 'selected' if appointment and appointment.patient_id == p.id }}>{{ p.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Doctor</label>
+                <select name="doctor_id" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    {% for d in doctors %}
+                    <option value="{{ d.id }}" {{ 'selected' if appointment and appointment.doctor_id == d.id }}>
+                        {{ d.name }} ({{ d.specialty }})
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Date</label>
+                <input type="date" name="appointment_date" required
+                       value="{{ appointment.appointment_date if appointment else '' }}"
+                       class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1">Time Slot</label>
+                <select name="time_slot" required class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                    {% for slot in TIME_SLOTS %}
+                    <option value="{{ slot }}" {{ 'selected' if appointment and appointment.time_slot == slot }}>{{ slot }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Status</label>
+            <select name="status" class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">
+                {% for s in STATUSES %}
+                <option value="{{ s }}" {{ 'selected' if appointment and appointment.status == s }}>{{ s }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div>
+            <label class="block text-sm font-medium text-slate-700 mb-1">Reason / Notes</label>
+            <textarea name="reason" rows="2" placeholder="Reason for visit..."
+                      class="w-full px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500">{{ appointment.reason if appointment else '' }}</textarea>
+        </div>
+        {% if not patients or not doctors %}
+        <div class="px-4 py-3 rounded-lg text-sm bg-amber-50 text-amber-800 border border-amber-200">
+            <b>Heads up:</b> you need at least one patient and one doctor before booking.
+            {% if not patients %}<a href="{{ url_for('patient_create') }}" class="underline">Add a patient</a>{% endif %}
+            {% if not patients and not doctors %} and {% endif %}
+            {% if not doctors %}<a href="{{ url_for('doctor_create') }}" class="underline">Add a doctor</a>{% endif %}.
+        </div>
+        {% endif %}
+        <div class="flex justify-end gap-3 pt-2">
+            <a href="{{ url_for('appointments') }}"
+               class="px-4 py-2 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm">Cancel</a>
+            <button class="px-4 py-2 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-sm">Save Appointment</button>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
