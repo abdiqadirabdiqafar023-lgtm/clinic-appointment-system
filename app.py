@@ -107,12 +107,8 @@ def doctors():
 @app.route('/doctors/create', methods=['GET', 'POST'])
 def doctor_create():
     if request.method == 'POST':
-        if db.find_doctor_by_email(request.form['email']):
-            flash('Email already registered.', 'error')
-            return redirect(url_for('doctor_create'))
         db.create_doctor({
             'name': request.form['name'],
-            'email': request.form['email'],
             'phone': request.form['phone'],
             'specialty': request.form['specialty'],
             'available_days': request.form['available_days'],
@@ -130,7 +126,6 @@ def doctor_edit(doctor_id):
     if request.method == 'POST':
         db.update_doctor(doctor_id, {
             'name': request.form['name'],
-            'email': request.form['email'],
             'phone': request.form['phone'],
             'specialty': request.form['specialty'],
             'available_days': request.form['available_days'],

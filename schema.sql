@@ -15,7 +15,6 @@ create table if not exists public.patients (
 create table if not exists public.doctors (
   id bigint generated always as identity primary key,
   name text not null,
-  email text not null unique,
   phone text not null,
   specialty text not null,
   available_days text not null default 'Mon-Fri',
@@ -54,3 +53,15 @@ create policy "anon all doctors" on public.doctors
 drop policy if exists "anon all appointments" on public.appointments;
 create policy "anon all appointments" on public.appointments
   for all to anon using (true) with check (true);
+
+-- Migration for existing databases: doctor email is no longer collected.
+-- (Safe to run even if the column was already nullable.)
+do $$
+begin
+  if exists (
+    select 1 from information_schema.columns
+    where table_schema = 'public' and table_name = 'doctors' and column_name = 'email'
+  ) then
+    alter table public.doctors alter column email drop not null;
+  end if;
+end $$;

@@ -13,11 +13,11 @@ PATIENTS = [
 ]
 
 DOCTORS = [
-    {'name': 'Dr. Emily Wilson', 'email': 'ewilson@clinic.com', 'phone': '555-0201',
+    {'name': 'Dr. Emily Wilson', 'phone': '555-0201',
      'specialty': 'Cardiology', 'available_days': 'Mon-Wed-Fri'},
-    {'name': 'Dr. Robert Chen', 'email': 'rchen@clinic.com', 'phone': '555-0202',
+    {'name': 'Dr. Robert Chen', 'phone': '555-0202',
      'specialty': 'Dermatology', 'available_days': 'Mon-Fri'},
-    {'name': 'Dr. Aisha Khan', 'email': 'akhan@clinic.com', 'phone': '555-0203',
+    {'name': 'Dr. Aisha Khan', 'phone': '555-0203',
      'specialty': 'Pediatrics', 'available_days': 'Tue-Thu'},
 ]
 

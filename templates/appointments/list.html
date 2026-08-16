@@ -2,62 +2,80 @@
 {% block title %}Appointments{% endblock %}
 {% block content %}
 
-<div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold text-slate-800">Appointments</h1>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-extrabold text-slate-800">Appointments</h1>
+        <p class="text-sm text-slate-500 mt-1">All scheduled visits, past and upcoming.</p>
+    </div>
     <a href="{{ url_for('appointment_create') }}"
-       class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Book Appointment</a>
+       class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-teal-600/20 transition">
+        + Book Appointment
+    </a>
 </div>
 
-<form method="get" class="mb-4">
+<form method="get" class="mb-6">
     <div class="flex gap-2 max-w-md">
-        <input type="text" name="q" value="{{ query }}" placeholder="Search by patient name or email..."
-               class="flex-1 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
-        <button class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm">Search</button>
+        <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input type="text" name="q" value="{{ query }}" placeholder="Search by patient name or email..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+        </div>
+        <button class="bg-slate-700 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition">Search</button>
     </div>
 </form>
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
-    <table class="w-full text-sm">
-        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
-            <tr>
-                <th class="text-left px-5 py-3">Patient</th>
-                <th class="text-left px-5 py-3">Doctor</th>
-                <th class="text-left px-5 py-3">Date</th>
-                <th class="text-left px-5 py-3">Time</th>
-                <th class="text-left px-5 py-3">Status</th>
-                <th class="text-right px-5 py-3">Actions</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-            {% for a in appointments %}
-            <tr class="hover:bg-slate-50">
-                <td class="px-5 py-3 font-medium text-slate-800">{{ a.patient.name }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ a.doctor.name }} <span class="text-slate-400">({{ a.doctor.specialty }})</span></td>
-                <td class="px-5 py-3 text-slate-600">{{ a.appointment_date }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ a.time_slot }}</td>
-                <td class="px-5 py-3">
-                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium
-                        {% if a.status == 'Completed' %}bg-green-100 text-green-800{% endif %}
-                        {% if a.status == 'Scheduled' %}bg-blue-100 text-blue-800{% endif %}
-                        {% if a.status == 'Cancelled' %}bg-red-100 text-red-800{% endif %}
-                        {% if a.status == 'No Show' %}bg-slate-200 text-slate-700{% endif %}">
-                        {{ a.status }}
-                    </span>
-                </td>
-                <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
-                    <a href="{{ url_for('appointment_edit', appointment_id=a.id) }}"
-                       class="text-blue-600 hover:underline">Edit</a>
-                    <form action="{{ url_for('appointment_delete', appointment_id=a.id) }}" method="post"
-                          class="inline" onsubmit="return confirm('Delete this appointment?');">
-                        <button class="text-red-600 hover:underline">Delete</button>
-                    </form>
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">No appointments found.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] tracking-wider">
+                <tr>
+                    <th class="text-left px-6 py-3 font-semibold">Patient</th>
+                    <th class="text-left px-6 py-3 font-semibold">Doctor</th>
+                    <th class="text-left px-6 py-3 font-semibold">Date</th>
+                    <th class="text-left px-6 py-3 font-semibold">Time</th>
+                    <th class="text-left px-6 py-3 font-semibold">Status</th>
+                    <th class="text-right px-6 py-3 font-semibold">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for a in appointments %}
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-3.5 font-semibold text-slate-800 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-sm font-bold shrink-0">
+                            {{ a.patient.name[0]|upper }}
+                        </span>
+                        {{ a.patient.name }}
+                    </td>
+                    <td class="px-6 py-3.5 text-slate-600">
+                        {{ a.doctor.name }}
+                        <span class="text-slate-400">({{ a.doctor.specialty }})</span>
+                    </td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ a.appointment_date }}</td>
+                    <td class="px-6 py-3.5 text-slate-600 font-medium">{{ a.time_slot }}</td>
+                    <td class="px-6 py-3.5">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold
+                            {% if a.status == 'Completed' %}bg-emerald-100 text-emerald-700{% endif %}
+                            {% if a.status == 'Scheduled' %}bg-sky-100 text-sky-700{% endif %}
+                            {% if a.status == 'Cancelled' %}bg-red-100 text-red-700{% endif %}
+                            {% if a.status == 'No Show' %}bg-slate-200 text-slate-600{% endif %}">
+                            {{ a.status }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right space-x-3 whitespace-nowrap">
+                        <a href="{{ url_for('appointment_edit', appointment_id=a.id) }}"
+                           class="text-teal-600 hover:text-teal-700 font-medium hover:underline">Edit</a>
+                        <form action="{{ url_for('appointment_delete', appointment_id=a.id) }}" method="post"
+                              class="inline" onsubmit="return confirm('Delete this appointment?');">
+                            <button class="text-red-600 hover:text-red-700 font-medium hover:underline">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="px-6 py-10 text-center text-slate-400">No appointments found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
 {% endblock %}

@@ -2,61 +2,75 @@
 {% block title %}Patients{% endblock %}
 {% block content %}
 
-<div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold text-slate-800">Patients</h1>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <div>
+        <h1 class="text-2xl font-extrabold text-slate-800">Patients</h1>
+        <p class="text-sm text-slate-500 mt-1">Manage everyone registered at the clinic.</p>
+    </div>
     <a href="{{ url_for('patient_create') }}"
-       class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium">+ Add Patient</a>
+       class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-teal-600/20 transition">
+        + Add Patient
+    </a>
 </div>
 
-<form method="get" class="mb-4">
+<form method="get" class="mb-6">
     <div class="flex gap-2 max-w-md">
-        <input type="text" name="q" value="{{ query }}" placeholder="Search by name or email..."
-               class="flex-1 px-4 py-2 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
-        <button class="bg-slate-600 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm">Search</button>
+        <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400">🔍</span>
+            <input type="text" name="q" value="{{ query }}" placeholder="Search by name or email..."
+                   class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-teal-500 text-sm">
+        </div>
+        <button class="bg-slate-700 hover:bg-slate-800 text-white px-5 py-2.5 rounded-xl text-sm font-medium transition">Search</button>
     </div>
 </form>
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
-    <table class="w-full text-sm">
-        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
-            <tr>
-                <th class="text-left px-5 py-3">Name</th>
-                <th class="text-left px-5 py-3">Email</th>
-                <th class="text-left px-5 py-3">Phone</th>
-                <th class="text-left px-5 py-3">DOB</th>
-                <th class="text-left px-5 py-3">Gender</th>
-                <th class="text-right px-5 py-3">Actions</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-            {% for p in patients %}
-            <tr class="hover:bg-slate-50">
-                <td class="px-5 py-3 font-medium text-slate-800">{{ p.name }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ p.email }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ p.phone }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ p.dob }}</td>
-                <td class="px-5 py-3">
-                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium
-                        {% if p.gender == 'Male' %}bg-blue-100 text-blue-800{% endif %}
-                        {% if p.gender == 'Female' %}bg-pink-100 text-pink-800{% endif %}
-                        {% if p.gender == 'Other' %}bg-slate-200 text-slate-700{% endif %}">
-                        {{ p.gender }}
-                    </span>
-                </td>
-                <td class="px-5 py-3 text-right space-x-2 whitespace-nowrap">
-                    <a href="{{ url_for('patient_edit', patient_id=p.id) }}"
-                       class="text-blue-600 hover:underline">Edit</a>
-                    <form action="{{ url_for('patient_delete', patient_id=p.id) }}" method="post"
-                          class="inline" onsubmit="return confirm('Delete {{ p.name }}? This also deletes their appointments.');">
-                        <button class="text-red-600 hover:underline">Delete</button>
-                    </form>
-                </td>
-            </tr>
-            {% else %}
-            <tr><td colspan="6" class="px-5 py-8 text-center text-slate-400">No patients found.</td></tr>
-            {% endfor %}
-        </tbody>
-    </table>
+<div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] tracking-wider">
+                <tr>
+                    <th class="text-left px-6 py-3 font-semibold">Name</th>
+                    <th class="text-left px-6 py-3 font-semibold">Email</th>
+                    <th class="text-left px-6 py-3 font-semibold">Phone</th>
+                    <th class="text-left px-6 py-3 font-semibold">DOB</th>
+                    <th class="text-left px-6 py-3 font-semibold">Gender</th>
+                    <th class="text-right px-6 py-3 font-semibold">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for p in patients %}
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-3.5 font-semibold text-slate-800 flex items-center gap-3">
+                        <span class="w-9 h-9 rounded-full bg-teal-100 text-teal-700 flex items-center justify-center text-sm font-bold shrink-0">
+                            {{ p.name[0]|upper }}
+                        </span>
+                        {{ p.name }}
+                    </td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ p.email }}</td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ p.phone }}</td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ p.dob }}</td>
+                    <td class="px-6 py-3.5">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold
+                            {% if p.gender == 'Male' %}bg-sky-100 text-sky-700{% endif %}
+                            {% if p.gender == 'Female' %}bg-pink-100 text-pink-700{% endif %}">
+                            {{ p.gender }}
+                        </span>
+                    </td>
+                    <td class="px-6 py-3.5 text-right space-x-3 whitespace-nowrap">
+                        <a href="{{ url_for('patient_edit', patient_id=p.id) }}"
+                           class="text-teal-600 hover:text-teal-700 font-medium hover:underline">Edit</a>
+                        <form action="{{ url_for('patient_delete', patient_id=p.id) }}" method="post"
+                              class="inline" onsubmit="return confirm('Delete {{ p.name }}? This also deletes their appointments.');">
+                            <button class="text-red-600 hover:text-red-700 font-medium hover:underline">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr><td colspan="6" class="px-6 py-10 text-center text-slate-400">No patients found.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 </div>
 
 {% endblock %}

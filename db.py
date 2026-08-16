@@ -50,11 +50,6 @@ def get_doctor(did):
     return data[0] if data else None
 
 
-def find_doctor_by_email(email):
-    data = supabase.table('doctors').select('*').eq('email', email).execute().data
-    return data[0] if data else None
-
-
 def create_doctor(data):
     return supabase.table('doctors').insert(data).execute().data
 

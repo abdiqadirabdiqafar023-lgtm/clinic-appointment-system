@@ -2,71 +2,88 @@
 {% block title %}Dashboard{% endblock %}
 {% block content %}
 
-<div class="flex items-center justify-between mb-6">
-    <h1 class="text-2xl font-bold text-slate-800">Dashboard</h1>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-800">Welcome back 👋</h1>
+        <p class="text-sm text-slate-500 mt-1">Here's what's happening at the clinic today.</p>
+    </div>
     <a href="{{ url_for('appointment_create') }}"
-       class="bg-teal-600 hover:bg-teal-700 text-white px-4 py-2 rounded-lg text-sm font-medium">
-        + New Appointment
+       class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-teal-600 to-cyan-600 hover:from-teal-700 hover:to-cyan-700 text-white px-5 py-2.5 rounded-xl text-sm font-semibold shadow-md shadow-teal-600/20 transition">
+        + Book Appointment
     </a>
 </div>
 
 <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-    <div class="bg-white rounded-xl shadow p-5 border-l-4 border-teal-500">
-        <p class="text-sm text-slate-500">Patients</p>
-        <p class="text-3xl font-bold text-slate-800">{{ stats.patients }}</p>
+    <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-0.5 transition">
+        <div class="w-12 h-12 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center text-2xl shrink-0">👥</div>
+        <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Patients</p>
+            <p class="text-3xl font-extrabold text-slate-800">{{ stats.patients }}</p>
+        </div>
     </div>
-    <div class="bg-white rounded-xl shadow p-5 border-l-4 border-blue-500">
-        <p class="text-sm text-slate-500">Doctors</p>
-        <p class="text-3xl font-bold text-slate-800">{{ stats.doctors }}</p>
+    <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-0.5 transition">
+        <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center text-2xl shrink-0">🩺</div>
+        <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Doctors</p>
+            <p class="text-3xl font-extrabold text-slate-800">{{ stats.doctors }}</p>
+        </div>
     </div>
-    <div class="bg-white rounded-xl shadow p-5 border-l-4 border-indigo-500">
-        <p class="text-sm text-slate-500">Total Appointments</p>
-        <p class="text-3xl font-bold text-slate-800">{{ stats.appointments }}</p>
+    <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-0.5 transition">
+        <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center text-2xl shrink-0">📅</div>
+        <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Total Bookings</p>
+            <p class="text-3xl font-extrabold text-slate-800">{{ stats.appointments }}</p>
+        </div>
     </div>
-    <div class="bg-white rounded-xl shadow p-5 border-l-4 border-amber-500">
-        <p class="text-sm text-slate-500">Scheduled</p>
-        <p class="text-3xl font-bold text-amber-600">{{ stats.pending }}</p>
+    <div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-5 flex items-center gap-4 hover:shadow-md hover:-translate-y-0.5 transition">
+        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl shrink-0">⏳</div>
+        <div>
+            <p class="text-[11px] uppercase tracking-wider text-slate-500 font-semibold">Scheduled</p>
+            <p class="text-3xl font-extrabold text-amber-600">{{ stats.pending }}</p>
+        </div>
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow overflow-hidden">
-    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
-        <h2 class="font-semibold text-slate-800">Recent Appointments</h2>
-        <a href="{{ url_for('appointments') }}" class="text-sm text-teal-600 hover:underline">View all</a>
+<div class="bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h2 class="font-bold text-slate-800">Recent Appointments</h2>
+        <a href="{{ url_for('appointments') }}" class="text-sm font-medium text-teal-600 hover:text-teal-700 hover:underline">View all →</a>
     </div>
     {% if recent %}
-    <table class="w-full text-sm">
-        <thead class="bg-slate-50 text-slate-500 uppercase text-xs">
-            <tr>
-                <th class="text-left px-5 py-3">Patient</th>
-                <th class="text-left px-5 py-3">Doctor</th>
-                <th class="text-left px-5 py-3">Date</th>
-                <th class="text-left px-5 py-3">Time</th>
-                <th class="text-left px-5 py-3">Status</th>
-            </tr>
-        </thead>
-        <tbody class="divide-y divide-slate-100">
-            {% for a in recent %}
-            <tr class="hover:bg-slate-50">
-                <td class="px-5 py-3 font-medium text-slate-800">{{ a.patient.name }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ a.doctor.name }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ a.appointment_date }}</td>
-                <td class="px-5 py-3 text-slate-600">{{ a.time_slot }}</td>
-                <td class="px-5 py-3">
-                    <span class="inline-flex px-2 py-0.5 rounded-full text-xs font-medium
-                        {% if a.status == 'Completed' %}bg-green-100 text-green-800{% endif %}
-                        {% if a.status == 'Scheduled' %}bg-blue-100 text-blue-800{% endif %}
-                        {% if a.status == 'Cancelled' %}bg-red-100 text-red-800{% endif %}
-                        {% if a.status == 'No Show' %}bg-slate-200 text-slate-700{% endif %}">
-                        {{ a.status }}
-                    </span>
-                </td>
-            </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+            <thead class="bg-slate-50 text-slate-500 uppercase text-[11px] tracking-wider">
+                <tr>
+                    <th class="text-left px-6 py-3 font-semibold">Patient</th>
+                    <th class="text-left px-6 py-3 font-semibold">Doctor</th>
+                    <th class="text-left px-6 py-3 font-semibold">Date</th>
+                    <th class="text-left px-6 py-3 font-semibold">Time</th>
+                    <th class="text-left px-6 py-3 font-semibold">Status</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+                {% for a in recent %}
+                <tr class="hover:bg-slate-50 transition">
+                    <td class="px-6 py-3.5 font-semibold text-slate-800">{{ a.patient.name }}</td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ a.doctor.name }}</td>
+                    <td class="px-6 py-3.5 text-slate-600">{{ a.appointment_date }}</td>
+                    <td class="px-6 py-3.5 text-slate-600 font-medium">{{ a.time_slot }}</td>
+                    <td class="px-6 py-3.5">
+                        <span class="inline-flex px-2.5 py-1 rounded-full text-xs font-semibold
+                            {% if a.status == 'Completed' %}bg-emerald-100 text-emerald-700{% endif %}
+                            {% if a.status == 'Scheduled' %}bg-sky-100 text-sky-700{% endif %}
+                            {% if a.status == 'Cancelled' %}bg-red-100 text-red-700{% endif %}
+                            {% if a.status == 'No Show' %}bg-slate-200 text-slate-600{% endif %}">
+                            {{ a.status }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
     {% else %}
-    <p class="px-5 py-8 text-center text-slate-400">No appointments yet. Create your first one!</p>
+    <p class="px-6 py-10 text-center text-slate-400">No appointments yet. Book your first one! 🎉</p>
     {% endif %}
 </div>
 
