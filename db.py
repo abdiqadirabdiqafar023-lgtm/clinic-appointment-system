@@ -1,4 +1,6 @@
 import os
+import re
+import uuid
 from dotenv import load_dotenv
 from supabase import create_client
 
@@ -11,6 +13,11 @@ if not URL or not KEY:
     raise RuntimeError('SUPABASE_URL and SUPABASE_ANON_KEY must be set in .env')
 
 supabase = create_client(URL, KEY)
+
+
+def _placeholder_email(name):
+    slug = re.sub(r'[^a-z0-9]+', '-', (name or 'doctor').lower()).strip('-')
+    return f"{slug}-{uuid.uuid4().hex[:6]}@clinic.local"
 
 
 # ------------------------ PATIENTS ------------------------
@@ -51,7 +58,14 @@ def get_doctor(did):
 
 
 def create_doctor(data):
-    return supabase.table('doctors').insert(data).execute().data
+    try:
+        return supabase.table('doctors').insert(data).execute().data
+    except Exception as e:
+        msg = str(e)
+        if 'email' in msg and ('23502' in msg or 'not-null' in msg):
+            data = {**data, 'email': _placeholder_email(data.get('name'))}
+            return supabase.table('doctors').insert(data).execute().data
+        raise
 
 
 def update_doctor(did, data):

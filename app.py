@@ -107,12 +107,16 @@ def doctors():
 @app.route('/doctors/create', methods=['GET', 'POST'])
 def doctor_create():
     if request.method == 'POST':
-        db.create_doctor({
-            'name': request.form['name'],
-            'phone': request.form['phone'],
-            'specialty': request.form['specialty'],
-            'available_days': request.form['available_days'],
-        })
+        try:
+            db.create_doctor({
+                'name': request.form['name'],
+                'phone': request.form['phone'],
+                'specialty': request.form['specialty'],
+                'available_days': request.form['available_days'],
+            })
+        except Exception as e:
+            flash(f'Could not save doctor: {e}', 'error')
+            return redirect(url_for('doctor_create'))
         flash('Doctor created.', 'success')
         return redirect(url_for('doctors'))
     return render_template('doctors/form.html', doctor=None)
@@ -124,12 +128,16 @@ def doctor_edit(doctor_id):
     if doctor is None:
         abort(404)
     if request.method == 'POST':
-        db.update_doctor(doctor_id, {
-            'name': request.form['name'],
-            'phone': request.form['phone'],
-            'specialty': request.form['specialty'],
-            'available_days': request.form['available_days'],
-        })
+        try:
+            db.update_doctor(doctor_id, {
+                'name': request.form['name'],
+                'phone': request.form['phone'],
+                'specialty': request.form['specialty'],
+                'available_days': request.form['available_days'],
+            })
+        except Exception as e:
+            flash(f'Could not update doctor: {e}', 'error')
+            return redirect(url_for('doctor_edit', doctor_id=doctor_id))
         flash('Doctor updated.', 'success')
         return redirect(url_for('doctors'))
     return render_template('doctors/form.html', doctor=doctor)
